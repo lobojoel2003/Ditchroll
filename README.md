@@ -363,7 +363,7 @@ Every piece of text on screen goes through `i18n.t('…')`, with the English in
   Container Registry tagged `X.Y.Z`, `X.Y`, `X` and `latest`, and a GitHub
   release with the notes from the changelog.
 
-To cut a release:
+To cut a release, bump the version and push the tag:
 
 ```bash
 npm version minor -m "chore(release): v%s"
@@ -372,6 +372,10 @@ npm version minor -m "chore(release): v%s"
 ```bash
 git push origin main --follow-tags
 ```
+
+Or bump `package.json`, update the changelog, push to `main`, and run the
+**Release** workflow from the Actions tab with the new tag (for example
+`v1.1.0`): it creates the tag on `main` and publishes the release.
 
 ## Why Ditchroll exists
 

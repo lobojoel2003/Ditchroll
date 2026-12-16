@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Existing tag to (re)publish, e.g. v1.0.0
+        description: Tag to release, e.g. v1.0.0. Created on the selected branch if it does not exist yet.
         required: true
 
 permissions:
@@ -22,8 +22,40 @@ env:
   IMAGE: ghcr.io/${{ github.repository_owner }}/ditchroll
 
 jobs:
+  tag:
+    name: Tag
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Create the tag when started by hand
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          ACTOR: ${{ github.actor }}
+          ACTOR_ID: ${{ github.actor_id }}
+        run: |
+          if git rev-parse -q --verify "refs/tags/$TAG" > /dev/null; then
+            echo "Tag $TAG already exists at $(git rev-list -n 1 "$TAG")"
+            exit 0
+          fi
+          VERSION="$(node -p "require('./package.json').version")"
+          if [ "v$VERSION" != "$TAG" ]; then
+            echo "::error::Tag $TAG does not match package.json version $VERSION"
+            exit 1
+          fi
+          git config user.name "$ACTOR"
+          git config user.email "$ACTOR_ID+$ACTOR@users.noreply.github.com"
+          git tag -a "$TAG" -m "Ditchroll $TAG"
+          git push origin "refs/tags/$TAG"
+          echo "Created $TAG at $(git rev-parse HEAD)"
+
   build:
     name: Test and package
+    needs: tag
     runs-on: ubuntu-latest
     timeout-minutes: 25
     outputs:
