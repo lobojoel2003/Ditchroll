@@ -187,6 +187,7 @@ export const es: Record<MessageKey, string> = {
 	'roll.owes': 'Debe {amount}',
 	'roll.credit': 'Saldo a favor {amount}',
 	'roll.paidUp': 'Al corriente',
+	'roll.waterRight': 'Derecho de agua',
 
 	'tract.add': 'Agregar terreno',
 	'tract.edit': 'Editar terreno',

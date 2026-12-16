@@ -100,8 +100,7 @@
 										<th>{i18n.t('turns.tract')}</th>
 										<th class="num">{i18n.t('roll.acres')}</th>
 										<th class="num">{i18n.t('roll.shares')}</th>
-										<th>{i18n.t('tract.waterRight')}</th>
-										<th>{i18n.t('tract.headgate')}</th>
+										<th>{i18n.t('roll.waterRight')}</th>
 									</tr>
 								</thead>
 								<tbody>
@@ -109,9 +108,7 @@
 										<tr class:inactive={!t.active}>
 											<td>
 												<strong>{t.name}</strong>
-												{#if t.priorityDate}<div class="small muted">
-														{i18n.t('tract.priority')}: {t.priorityDate}
-													</div>{/if}
+												{#if t.headgate}<div class="small muted">{t.headgate}</div>{/if}
 												{#if canWrite}
 													<details class="disclosure small">
 														<summary><Pencil size={14} /> {i18n.t('common.edit')}</summary>
@@ -146,8 +143,12 @@
 											</td>
 											<td class="num">{i18n.number(t.acres)}</td>
 											<td class="num">{i18n.number(t.shares)}</td>
-											<td class="mono small">{t.waterRightFile || '—'}</td>
-											<td>{t.headgate || '—'}</td>
+											<td class="small">
+												<span class="mono">{t.waterRightFile || '—'}</span>
+												{#if t.priorityDate}<div class="muted">
+														{i18n.t('tract.priority')}: {t.priorityDate}
+													</div>{/if}
+											</td>
 										</tr>
 									{/each}
 								</tbody>

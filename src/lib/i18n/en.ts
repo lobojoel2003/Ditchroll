@@ -185,6 +185,7 @@ export const en = {
 	'roll.owes': 'Owes {amount}',
 	'roll.credit': 'Credit {amount}',
 	'roll.paidUp': 'Paid up',
+	'roll.waterRight': 'Water right',
 
 	'tract.add': 'Add tract',
 	'tract.edit': 'Edit tract',
