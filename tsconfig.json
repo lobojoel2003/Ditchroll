@@ -1,0 +1,9 @@
+{
+	"extends": "$app/tsconfig",
+	"compilerOptions": {
+		"strict": true,
+		"types": ["$app/types", "node"]
+	},
+	"include": ["src", "tests", "scripts", "*.ts", "*.js"],
+	"exclude": ["src/service-worker", "build", "node_modules"]
+}

@@ -1,0 +1,37 @@
+# Ditchroll with PostgreSQL.
+#   cp .env.example .env   # set ORIGIN, POSTGRES_PASSWORD and, if you like, SMS settings
+#   docker compose up -d
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ditchroll
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+      POSTGRES_DB: ditchroll
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ditchroll']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    image: ghcr.io/lobojoel2003/ditchroll:${DITCHROLL_VERSION:-latest}
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - '${PORT:-3000}:3000'
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgres://ditchroll:${POSTGRES_PASSWORD:-change-me}@db:5432/ditchroll
+      ORIGIN: ${ORIGIN:-http://localhost:3000}
+
+volumes:
+  pgdata:

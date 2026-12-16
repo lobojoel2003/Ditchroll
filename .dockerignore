@@ -1,0 +1,13 @@
+.git
+.github
+.vscode
+node_modules
+build
+.svelte-kit
+data
+docs
+test-results
+playwright-report
+*.log
+.env
+.env.*

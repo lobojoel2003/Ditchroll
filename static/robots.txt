@@ -1,0 +1,3 @@
+# Ditchroll holds a public body's records but is not a public website.
+User-agent: *
+Disallow: /
