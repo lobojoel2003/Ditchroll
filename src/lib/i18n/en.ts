@@ -290,6 +290,7 @@ export const en = {
 	'field.signedIn': 'Signed in',
 	'field.owed': 'owes {count}',
 	'field.provided': 'brought {count}',
+	'field.offlineReady': 'Ready to work offline',
 	'field.installHint': 'Add Ditchroll to your home screen to use it like an app.',
 
 	'cleaning.title': 'Ditch cleaning',

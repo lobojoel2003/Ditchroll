@@ -292,6 +292,7 @@ export const es: Record<MessageKey, string> = {
 	'field.signedIn': 'Presentes',
 	'field.owed': 'debe {count}',
 	'field.provided': 'trajo {count}',
+	'field.offlineReady': 'Lista para usar sin señal',
 	'field.installHint': 'Agregue Ditchroll a la pantalla de inicio para usarlo como aplicación.',
 
 	'cleaning.title': 'Limpia de la acequia',

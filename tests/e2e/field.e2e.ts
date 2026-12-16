@@ -19,6 +19,8 @@ test('the mayordomo signs people in with no signal and the changes sync later', 
 	await page.getByRole('tab', { name: 'Lista de la limpia' }).click();
 	await expect(page.getByRole('heading', { name: 'Día de trabajo en la presa' })).toBeVisible();
 
+	// Wait until the page itself is stored on the phone before losing the signal.
+	await expect(page.getByText('Lista para usar sin señal')).toBeVisible({ timeout: 15_000 });
 	await context.setOffline(true);
 	await expect(page.getByText('Sin conexión', { exact: false }).first()).toBeVisible();
 

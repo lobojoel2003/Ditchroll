@@ -81,13 +81,30 @@
 		if (navigator.onLine) void refresh();
 	}
 
+	let offlineReady = $state(false);
+
+	/**
+	 * Make sure this page itself is stored for offline use. On a first visit the
+	 * service worker is not controlling the page yet, so ask the active worker
+	 * directly, then confirm the page really is in the cache.
+	 */
+	async function prepareOffline() {
+		if (!('serviceWorker' in navigator) || !('caches' in window)) return;
+		const registration = await navigator.serviceWorker.ready;
+		registration.active?.postMessage({ type: 'warm', urls: ['/field'] });
+		for (let attempt = 0; attempt < 30 && !offlineReady; attempt++) {
+			offlineReady = Boolean(await caches.match('/field', { ignoreVary: true }));
+			if (!offlineReady) await new Promise((resolve) => setTimeout(resolve, 500));
+		}
+	}
+
 	onMount(() => {
 		online = navigator.onLine;
 		void (async () => {
 			snapshot = await loadSnapshot();
 			pending = (await pendingMutations()).length;
 			await refresh();
-			navigator.serviceWorker?.controller?.postMessage({ type: 'warm', urls: ['/field'] });
+			await prepareOffline();
 		})();
 		const on = () => {
 			online = true;
@@ -250,6 +267,10 @@
 			{#if pending}<br /><strong class="pending">
 					{i18n.t('field.pending', { count: pending })}
 				</strong>{/if}
+			{#if offlineReady}<br /><span class="ready">
+					<Check size={14} />
+					{i18n.t('field.offlineReady')}
+				</span>{/if}
 		</span>
 		<button class="btn btn-sm" onclick={refresh} disabled={syncing || !online}>
 			<span class:spin={syncing}><RefreshCw size={16} /></span>
@@ -526,6 +547,14 @@
 
 	.pending {
 		color: var(--adobe);
+	}
+
+	.ready {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+		color: var(--sage);
+		font-weight: 600;
 	}
 
 	.spin {
