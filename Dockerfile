@@ -1,9 +1,10 @@
 # syntax=docker/dockerfile:1.7
 # Ditchroll — production image.
 #   docker build --build-arg BUILD_NUMBER=42 --build-arg GIT_SHA=$(git rev-parse HEAD) -t ditchroll .
-ARG NODE_VERSION=22
+# Override to pull Node from a mirror, e.g. public.ecr.aws/docker/library/node:22-alpine
+ARG NODE_IMAGE=node:22-alpine
 
-FROM node:${NODE_VERSION}-alpine AS build
+FROM ${NODE_IMAGE} AS build
 WORKDIR /app
 COPY package.json package-lock.json .npmrc ./
 RUN npm ci --no-audit --no-fund
@@ -13,7 +14,7 @@ ARG GIT_SHA=local
 ENV BUILD_NUMBER=${BUILD_NUMBER} GIT_SHA=${GIT_SHA}
 RUN npm run build && npm prune --omit=dev --no-audit --no-fund
 
-FROM node:${NODE_VERSION}-alpine AS runtime
+FROM ${NODE_IMAGE} AS runtime
 ARG VERSION=dev
 ARG GIT_SHA=local
 LABEL org.opencontainers.image.title="Ditchroll" \
