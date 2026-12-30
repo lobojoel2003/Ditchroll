@@ -49,7 +49,7 @@
 		"screenshots": "tsx scripts/screenshots.ts"
 	},
 	"dependencies": {
-		"@electric-sql/pglite": "^0.6.3",
+		"@electric-sql/pglite": "^0.6.4",
 		"drizzle-orm": "^0.45.4",
 		"jsqr": "^1.4.0",
 		"pdfkit": "^0.21.0",
